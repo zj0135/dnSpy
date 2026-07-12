@@ -22,6 +22,7 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Windows;
 using System.Windows.Input;
+using dnSpy.Agent.Properties;
 using dnSpy.Contracts.Controls;
 using dnSpy.Contracts.ToolWindows;
 using dnSpy.Contracts.ToolWindows.App;
@@ -46,13 +47,13 @@ namespace dnSpy.Agent {
 
 	sealed class AgentToolWindowContent : ToolWindowContent, IFocusable {
 		public static readonly Guid THE_GUID = new Guid("0917C3F2-1C52-40EF-9E14-C0E8759AFEF4");
-		public const AppToolWindowLocation DEFAULT_LOCATION = AppToolWindowLocation.DefaultHorizontal;
+		public const AppToolWindowLocation DEFAULT_LOCATION = AppToolWindowLocation.Right;
 		public static readonly double DEFAULT_CONTENT_ORDER = AppToolWindowConstants.DEFAULT_CONTENT_ORDER_BOTTOM_DEBUGGER_MEMORY + 100;
 
 		public override IInputElement? FocusedElement => agentContent.Value.FocusedElement;
 		public override FrameworkElement? ZoomElement => agentContent.Value.ZoomElement;
 		public override Guid Guid => THE_GUID;
-		public override string Title => "Agent";
+		public override string Title => dnSpy_Agent_Resources.Window_Agent_Title;
 		public override object? UIObject => agentContent.Value.UIObject;
 		public bool CanFocus => true;
 

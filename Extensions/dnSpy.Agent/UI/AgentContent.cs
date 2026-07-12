@@ -41,17 +41,17 @@ namespace dnSpy.Agent {
 		readonly AgentViewModel agentViewModel;
 
 		[ImportingConstructor]
-		AgentContent() {
+		AgentContent(AgentDebugContextService debugContextService, AgentDebugActionsService debugActionsService, AgentPromptBuilder promptBuilder, IAgentClient agentClient, AgentSettings agentSettings) {
 			agentControl = new AgentControl();
-			agentViewModel = new AgentViewModel();
+			agentViewModel = new AgentViewModel(debugContextService, debugActionsService, promptBuilder, agentClient, agentSettings);
 			agentControl.DataContext = agentViewModel;
 		}
 
 		public void Focus() => agentControl.FocusableElement.Focus();
-		public void OnClose() => agentViewModel.IsOpen = false;
-		public void OnShow() => agentViewModel.IsOpen = true;
-		public void OnHidden() => agentViewModel.IsVisible = false;
-		public void OnVisible() => agentViewModel.IsVisible = true;
+		public void OnClose() => agentViewModel.OnClose();
+		public void OnShow() => agentViewModel.OnShow();
+		public void OnHidden() => agentViewModel.OnHidden();
+		public void OnVisible() => agentViewModel.OnVisible();
 	}
 }
 

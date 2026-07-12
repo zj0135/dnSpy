@@ -17,37 +17,23 @@
     along with dnSpy.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-using dnSpy.Contracts.MVVM;
+using System.Collections.Generic;
+using dnSpy.Agent.Properties;
+using dnSpy.Contracts.Extension;
 
 namespace dnSpy.Agent {
-	sealed class AgentViewModel : ViewModelBase {
-		public string Header => "Debugging Agent";
-		public string Status => IsOpen ? IsVisible ? "Visible" : "Hidden" : "Closed";
-		public string EmptyMessage => "No agent session.";
-
-		public bool IsOpen {
-			get => isOpen;
-			set {
-				if (isOpen != value) {
-					isOpen = value;
-					OnPropertyChanged();
-					OnPropertyChanged(nameof(Status));
-				}
-			}
+	[ExportExtension]
+	sealed class TheExtension : IExtension {
+		public IEnumerable<string> MergedResourceDictionaries {
+			get { yield break; }
 		}
-		bool isOpen;
 
-		public bool IsVisible {
-			get => isVisible;
-			set {
-				if (isVisible != value) {
-					isVisible = value;
-					OnPropertyChanged();
-					OnPropertyChanged(nameof(Status));
-				}
-			}
+		public ExtensionInfo ExtensionInfo => new ExtensionInfo {
+			ShortDescription = dnSpy_Agent_Resources.Extension_ShortDescription,
+		};
+
+		public void OnEvent(ExtensionEvent @event, object? obj) {
 		}
-		bool isVisible;
 	}
 }
 

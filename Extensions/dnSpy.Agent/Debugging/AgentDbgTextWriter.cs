@@ -17,14 +17,15 @@
     along with dnSpy.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-using System.Windows;
-using System.Windows.Controls;
+using System.Text;
+using dnSpy.Contracts.Debugger.Text;
 
 namespace dnSpy.Agent {
-	public partial class AgentControl : UserControl {
-		public AgentControl() => InitializeComponent();
+	sealed class AgentDbgTextWriter : IDbgTextWriter {
+		readonly StringBuilder builder = new StringBuilder();
 
-		public IInputElement FocusableElement => rootGrid;
+		public void Write(DbgTextColor color, string? text) => builder.Append(text);
+		public void Reset() => builder.Clear();
+		public override string ToString() => builder.ToString();
 	}
 }
-

@@ -17,19 +17,26 @@
     along with dnSpy.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+using System;
 using System.ComponentModel.Composition;
-using dnSpy.Contracts.Menus;
-using dnSpy.Contracts.ToolWindows.App;
+using System.Windows.Threading;
+using dnSpy.Contracts.App;
 
 namespace dnSpy.Agent {
-	[ExportMenuItem(OwnerGuid = MenuConstants.APP_MENU_DEBUG_WINDOWS_GUID, Header = "Agent", Group = MenuConstants.GROUP_APP_MENU_DEBUG_WINDOWS_INFO, Order = 100)]
-	sealed class ShowAgentWindowCommand : MenuItemBase {
-		readonly IDsToolWindowService toolWindowService;
+	[Export(typeof(UIDispatcher))]
+	sealed class UIDispatcher {
+		public Dispatcher Dispatcher { get; }
 
 		[ImportingConstructor]
-		ShowAgentWindowCommand(IDsToolWindowService toolWindowService) => this.toolWindowService = toolWindowService;
+		UIDispatcher(IAppWindow appWindow) => Dispatcher = appWindow.MainWindow.Dispatcher;
 
-		public override void Execute(IMenuItemContext context) => toolWindowService.Show(AgentToolWindowContent.THE_GUID);
+		public void VerifyAccess() => Dispatcher.VerifyAccess();
+		public bool CheckAccess() => Dispatcher.CheckAccess();
+
+		public void UIBackground(Action callback) =>
+			Dispatcher.BeginInvoke(DispatcherPriority.Background, callback);
+
+		public void UI(Action callback) =>
+			Dispatcher.BeginInvoke(DispatcherPriority.Send, callback);
 	}
 }
-

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AgentCommand" xml:space="preserve">
+    <value>调试 Agent(_A)</value>
+  </data>
+  <data name="Extension_ShortDescription" xml:space="preserve">
+    <value>调试 Agent</value>
+  </data>
+  <data name="Window_Agent_Header" xml:space="preserve">
+    <value>调试 Agent</value>
+  </data>
+  <data name="Window_Agent_Title" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="Status_ContextUnavailable" xml:space="preserve">
+    <value>上下文不可用</value>
+  </data>
+  <data name="Status_Mixed" xml:space="preserve">
+    <value>混合状态</value>
+  </data>
+  <data name="Status_NotDebugging" xml:space="preserve">
+    <value>未调试</value>
+  </data>
+  <data name="Status_Paused" xml:space="preserve">
+    <value>已暂停</value>
+  </data>
+  <data name="Status_Running" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="Text_CouldNotCaptureDebugContext" xml:space="preserve">
+    <value>无法捕获调试上下文。</value>
+  </data>
+  <data name="Text_NoDebugContextCaptured" xml:space="preserve">
+    <value>尚未捕获调试上下文。</value>
+  </data>
+  <data name="Text_NoSnapshot" xml:space="preserve">
+    <value>无快照。</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Button_Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Button_Confirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="Button_Dismiss" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="Button_Evaluate" xml:space="preserve">
+    <value>求值</value>
+  </data>
+  <data name="Button_Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Button_Send" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Check_AttachCurrentContext" xml:space="preserve">
+    <value>附加当前上下文</value>
+  </data>
+  <data name="Label_Expression" xml:space="preserve">
+    <value>表达式</value>
+  </data>
+  <data name="Message_ActionConfirmationRequired_Format" xml:space="preserve">
+    <value>{0} 个建议调试动作需要确认。</value>
+  </data>
+  <data name="Message_AgentRequestCanceled" xml:space="preserve">
+    <value>Agent 请求已取消。</value>
+  </data>
+  <data name="Message_AgentWindowOpened" xml:space="preserve">
+    <value>Agent 窗口已打开。请捕获暂停的调试上下文，或发送问题。</value>
+  </data>
+  <data name="Message_DebugActionCanceled" xml:space="preserve">
+    <value>调试动作已取消。</value>
+  </data>
+  <data name="Message_ExecutingAction_Format" xml:space="preserve">
+    <value>正在执行：{0}</value>
+  </data>
+  <data name="Message_ExpressionEvaluationCanceled" xml:space="preserve">
+    <value>表达式求值已取消。</value>
+  </data>
+  <data name="Message_PendingActionsClearedContextChanged" xml:space="preserve">
+    <value>调试上下文已变化，待确认的 Agent 动作已清除。</value>
+  </data>
+  <data name="Message_SuggestedActionIgnoredUnsupported_Format" xml:space="preserve">
+    <value>已忽略建议动作，因为当前版本不支持：{0}</value>
+  </data>
+  <data name="Message_SuggestedActionsDisabled" xml:space="preserve">
+    <value>Agent 建议了调试动作，但设置中已禁用动作建议。</value>
+  </data>
+  <data name="Prompt_AnalyzeCurrentDebugContext" xml:space="preserve">
+    <value>分析当前调试上下文。</value>
+  </data>
+  <data name="Error_DebugActionExecutionDisabled" xml:space="preserve">
+    <value>Agent 设置中已禁用调试动作执行。</value>
+  </data>
+  <data name="Error_NoSideEffectExpressionEvaluationDisabled" xml:space="preserve">
+    <value>Agent 设置中已禁用无副作用表达式求值。</value>
+  </data>
+  <data name="Error_SuggestedExpressionMissing" xml:space="preserve">
+    <value>建议的表达式动作没有包含 expression 参数。</value>
+  </data>
+  <data name="ActionResult_BreakAllRequested" xml:space="preserve">
+    <value>已请求暂停全部进程。</value>
+  </data>
+  <data name="ActionResult_BreakpointDisabled_Format" xml:space="preserve">
+    <value>已禁用断点 #{0}。</value>
+  </data>
+  <data name="ActionResult_BreakpointEnabled_Format" xml:space="preserve">
+    <value>已启用断点 #{0}。</value>
+  </data>
+  <data name="ActionResult_ContinueRequested" xml:space="preserve">
+    <value>已请求继续运行。</value>
+  </data>
+  <data name="ActionResult_StepRequested_Format" xml:space="preserve">
+    <value>已请求 {0}。</value>
+  </data>
+  <data name="ActionResult_StopDebuggingRequested" xml:space="preserve">
+    <value>已请求停止调试。</value>
+  </data>
+  <data name="ActionResult_TemporaryBreakpointAdded" xml:space="preserve">
+    <value>已在活动栈帧位置添加隐藏的一次性临时断点，并请求继续运行。</value>
+  </data>
+  <data name="ActionError_BreakpointIdMissing" xml:space="preserve">
+    <value>断点动作需要 breakpoint id 参数。</value>
+  </data>
+  <data name="ActionError_BreakpointNotFound_Format" xml:space="preserve">
+    <value>未找到断点 #{0}。</value>
+  </data>
+  <data name="ActionError_BreakBeforeEvaluating" xml:space="preserve">
+    <value>被调试程序正在运行。请先中断执行，再对表达式求值。</value>
+  </data>
+  <data name="ActionError_BreakBeforeStepping" xml:space="preserve">
+    <value>被调试程序正在运行。请先中断执行，再单步执行。</value>
+  </data>
+  <data name="ActionError_BreakBeforeTemporaryBreakpoint" xml:space="preserve">
+    <value>被调试程序正在运行。请先中断执行，再添加临时断点。</value>
+  </data>
+  <data name="ActionError_CannotStepNow" xml:space="preserve">
+    <value>当前线程现在不能单步执行。</value>
+  </data>
+  <data name="ActionError_CurrentProcessNotPaused" xml:space="preserve">
+    <value>当前进程未暂停。</value>
+  </data>
+  <data name="ActionError_DebuggeeAlreadyPaused" xml:space="preserve">
+    <value>被调试程序已经暂停。</value>
+  </data>
+  <data name="ActionError_DebuggeeAlreadyRunning" xml:space="preserve">
+    <value>被调试程序已经在运行。</value>
+  </data>
+  <data name="ActionError_EvaluationFailed_Format" xml:space="preserve">
+    <value>求值失败：{0}</value>
+  </data>
+  <data name="ActionError_EvaluationNoValue" xml:space="preserve">
+    <value>求值没有产生值。</value>
+  </data>
+  <data name="ActionError_ExpressionEmpty" xml:space="preserve">
+    <value>表达式为空。</value>
+  </data>
+  <data name="ActionError_FrameHasNoCodeLocation" xml:space="preserve">
+    <value>活动栈帧没有代码位置。</value>
+  </data>
+  <data name="ActionError_NoActiveStackFrame" xml:space="preserve">
+    <value>没有活动栈帧。</value>
+  </data>
+  <data name="ActionError_NoActionPlan" xml:space="preserve">
+    <value>没有提供动作计划。</value>
+  </data>
+  <data name="ActionError_NoDebugSession" xml:space="preserve">
+    <value>没有活动调试会话。</value>
+  </data>
+  <data name="ActionError_TemporaryBreakpointAlreadyExists" xml:space="preserve">
+    <value>活动栈帧位置已经存在断点。</value>
+  </data>
+  <data name="ActionError_UnsupportedActionKind_Format" xml:space="preserve">
+    <value>不支持或预留的动作类型：{0}</value>
+  </data>
+  <data name="Client_AgentDisabledText" xml:space="preserve">
+    <value>Agent 已在设置中禁用。</value>
+  </data>
+  <data name="Client_AgentDisabledWarning" xml:space="preserve">
+    <value>请先启用 Agent，再发送请求。</value>
+  </data>
+  <data name="Client_EndpointReturned_Format" xml:space="preserve">
+    <value>Agent 端点返回 {0} {1}：{2}</value>
+  </data>
+  <data name="Client_MissingEndpointText" xml:space="preserve">
+    <value>请先在 Options -&gt; Debugger -&gt; Agent 中配置 Agent 端点。</value>
+  </data>
+  <data name="Client_MissingEndpointWarning" xml:space="preserve">
+    <value>缺少端点。</value>
+  </data>
+  <data name="Settings_AllowDebugActionExecution" xml:space="preserve">
+    <value>允许执行调试动作</value>
+  </data>
+  <data name="Settings_AllowFunctionEvaluation" xml:space="preserve">
+    <value>允许函数求值</value>
+  </data>
+  <data name="Settings_AllowNoSideEffectExpressionEvaluation" xml:space="preserve">
+    <value>允许无副作用表达式求值</value>
+  </data>
+  <data name="Settings_AllowSuggestedDebugActions" xml:space="preserve">
+    <value>允许建议调试动作</value>
+  </data>
+  <data name="Settings_ApiKey" xml:space="preserve">
+    <value>API Key</value>
+  </data>
+  <data name="Settings_AttachContextByDefault" xml:space="preserve">
+    <value>默认附加上下文</value>
+  </data>
+  <data name="Settings_EnableAgent" xml:space="preserve">
+    <value>启用 Agent</value>
+  </data>
+  <data name="Settings_Endpoint" xml:space="preserve">
+    <value>端点</value>
+  </data>
+  <data name="Settings_IncludeBreakpoints" xml:space="preserve">
+    <value>包含断点</value>
+  </data>
+  <data name="Settings_IncludeCallStack" xml:space="preserve">
+    <value>包含调用栈</value>
+  </data>
+  <data name="Settings_IncludeModules" xml:space="preserve">
+    <value>包含模块</value>
+  </data>
+  <data name="Settings_IncludeVariables" xml:space="preserve">
+    <value>包含变量</value>
+  </data>
+  <data name="Settings_MaxContextCharacters" xml:space="preserve">
+    <value>最大上下文字符数</value>
+  </data>
+  <data name="Settings_Model" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="Settings_RequestTimeoutSeconds" xml:space="preserve">
+    <value>超时秒数</value>
+  </data>
+  <data name="Settings_RequireConfirmationForAllActions" xml:space="preserve">
+    <value>所有动作都需要确认</value>
+  </data>
+  <data name="Warning_CouldNotReadBreakReason_Format" xml:space="preserve">
+    <value>无法读取中断原因：{0}</value>
+  </data>
+  <data name="Warning_CouldNotReadBreakpoints_Format" xml:space="preserve">
+    <value>无法读取断点：{0}</value>
+  </data>
+  <data name="Warning_CouldNotReadCallStack_Format" xml:space="preserve">
+    <value>无法读取调用栈：{0}</value>
+  </data>
+  <data name="Warning_CouldNotReadModules_Format" xml:space="preserve">
+    <value>无法读取模块：{0}</value>
+  </data>
+  <data name="Warning_CouldNotReadVariables_Format" xml:space="preserve">
+    <value>无法读取变量：{0}</value>
+  </data>
+  <data name="Warning_VariableSummaryTruncated_Format" xml:space="preserve">
+    <value>变量摘要已截断为 {0} 项。</value>
+  </data>
+</root>

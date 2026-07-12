@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AgentCommand" xml:space="preserve">
+    <value>_Agent</value>
+  </data>
+  <data name="Extension_ShortDescription" xml:space="preserve">
+    <value>Debugging Agent</value>
+  </data>
+  <data name="Window_Agent_Header" xml:space="preserve">
+    <value>Debugging Agent</value>
+  </data>
+  <data name="Window_Agent_Title" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="Status_ContextUnavailable" xml:space="preserve">
+    <value>Context unavailable</value>
+  </data>
+  <data name="Status_Mixed" xml:space="preserve">
+    <value>Mixed</value>
+  </data>
+  <data name="Status_NotDebugging" xml:space="preserve">
+    <value>Not debugging</value>
+  </data>
+  <data name="Status_Paused" xml:space="preserve">
+    <value>Paused</value>
+  </data>
+  <data name="Status_Running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Text_CouldNotCaptureDebugContext" xml:space="preserve">
+    <value>Could not capture debug context.</value>
+  </data>
+  <data name="Text_NoDebugContextCaptured" xml:space="preserve">
+    <value>No debug context captured.</value>
+  </data>
+  <data name="Text_NoSnapshot" xml:space="preserve">
+    <value>No snapshot.</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Button_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Button_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Button_Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="Button_Evaluate" xml:space="preserve">
+    <value>Evaluate</value>
+  </data>
+  <data name="Button_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Button_Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Check_AttachCurrentContext" xml:space="preserve">
+    <value>Attach current context</value>
+  </data>
+  <data name="Label_Expression" xml:space="preserve">
+    <value>Expression</value>
+  </data>
+  <data name="Message_ActionConfirmationRequired_Format" xml:space="preserve">
+    <value>{0} suggested debug action(s) require confirmation.</value>
+  </data>
+  <data name="Message_AgentRequestCanceled" xml:space="preserve">
+    <value>Agent request canceled.</value>
+  </data>
+  <data name="Message_AgentWindowOpened" xml:space="preserve">
+    <value>Agent window opened. Capture a paused debug context or send a question.</value>
+  </data>
+  <data name="Message_DebugActionCanceled" xml:space="preserve">
+    <value>Debug action canceled.</value>
+  </data>
+  <data name="Message_ExecutingAction_Format" xml:space="preserve">
+    <value>Executing: {0}</value>
+  </data>
+  <data name="Message_ExpressionEvaluationCanceled" xml:space="preserve">
+    <value>Expression evaluation canceled.</value>
+  </data>
+  <data name="Message_PendingActionsClearedContextChanged" xml:space="preserve">
+    <value>Pending Agent actions were cleared because the debug context changed.</value>
+  </data>
+  <data name="Message_SuggestedActionIgnoredUnsupported_Format" xml:space="preserve">
+    <value>Suggested action ignored because it is not supported in this build: {0}</value>
+  </data>
+  <data name="Message_SuggestedActionsDisabled" xml:space="preserve">
+    <value>Agent suggested debug actions, but action suggestions are disabled in settings.</value>
+  </data>
+  <data name="Prompt_AnalyzeCurrentDebugContext" xml:space="preserve">
+    <value>Analyze the current debug context.</value>
+  </data>
+  <data name="Error_DebugActionExecutionDisabled" xml:space="preserve">
+    <value>Debug action execution is disabled in Agent settings.</value>
+  </data>
+  <data name="Error_NoSideEffectExpressionEvaluationDisabled" xml:space="preserve">
+    <value>No-side-effect expression evaluation is disabled in Agent settings.</value>
+  </data>
+  <data name="Error_SuggestedExpressionMissing" xml:space="preserve">
+    <value>Suggested expression action did not include an expression parameter.</value>
+  </data>
+  <data name="ActionResult_BreakAllRequested" xml:space="preserve">
+    <value>Break all requested.</value>
+  </data>
+  <data name="ActionResult_BreakpointDisabled_Format" xml:space="preserve">
+    <value>Breakpoint #{0} disabled.</value>
+  </data>
+  <data name="ActionResult_BreakpointEnabled_Format" xml:space="preserve">
+    <value>Breakpoint #{0} enabled.</value>
+  </data>
+  <data name="ActionResult_ContinueRequested" xml:space="preserve">
+    <value>Continue requested.</value>
+  </data>
+  <data name="ActionResult_StepRequested_Format" xml:space="preserve">
+    <value>{0} requested.</value>
+  </data>
+  <data name="ActionResult_StopDebuggingRequested" xml:space="preserve">
+    <value>Stop debugging requested.</value>
+  </data>
+  <data name="ActionResult_TemporaryBreakpointAdded" xml:space="preserve">
+    <value>Temporary one-shot breakpoint added at the active frame location and continue requested.</value>
+  </data>
+  <data name="ActionError_BreakpointIdMissing" xml:space="preserve">
+    <value>Breakpoint action requires a breakpoint id parameter.</value>
+  </data>
+  <data name="ActionError_BreakpointNotFound_Format" xml:space="preserve">
+    <value>Breakpoint #{0} was not found.</value>
+  </data>
+  <data name="ActionError_BreakBeforeEvaluating" xml:space="preserve">
+    <value>The debuggee is running. Break execution before evaluating expressions.</value>
+  </data>
+  <data name="ActionError_BreakBeforeStepping" xml:space="preserve">
+    <value>The debuggee is running. Break execution before stepping.</value>
+  </data>
+  <data name="ActionError_BreakBeforeTemporaryBreakpoint" xml:space="preserve">
+    <value>The debuggee is running. Break execution before adding a temporary breakpoint.</value>
+  </data>
+  <data name="ActionError_CannotStepNow" xml:space="preserve">
+    <value>The current thread cannot step now.</value>
+  </data>
+  <data name="ActionError_CurrentProcessNotPaused" xml:space="preserve">
+    <value>The current process is not paused.</value>
+  </data>
+  <data name="ActionError_DebuggeeAlreadyPaused" xml:space="preserve">
+    <value>The debuggee is already paused.</value>
+  </data>
+  <data name="ActionError_DebuggeeAlreadyRunning" xml:space="preserve">
+    <value>The debuggee is already running.</value>
+  </data>
+  <data name="ActionError_EvaluationFailed_Format" xml:space="preserve">
+    <value>Evaluation failed: {0}</value>
+  </data>
+  <data name="ActionError_EvaluationNoValue" xml:space="preserve">
+    <value>Evaluation did not produce a value.</value>
+  </data>
+  <data name="ActionError_ExpressionEmpty" xml:space="preserve">
+    <value>Expression is empty.</value>
+  </data>
+  <data name="ActionError_FrameHasNoCodeLocation" xml:space="preserve">
+    <value>The active stack frame has no code location.</value>
+  </data>
+  <data name="ActionError_NoActiveStackFrame" xml:space="preserve">
+    <value>There is no active stack frame.</value>
+  </data>
+  <data name="ActionError_NoActionPlan" xml:space="preserve">
+    <value>No action plan was supplied.</value>
+  </data>
+  <data name="ActionError_NoDebugSession" xml:space="preserve">
+    <value>No debug session is active.</value>
+  </data>
+  <data name="ActionError_TemporaryBreakpointAlreadyExists" xml:space="preserve">
+    <value>A breakpoint already exists at the active frame location.</value>
+  </data>
+  <data name="ActionError_UnsupportedActionKind_Format" xml:space="preserve">
+    <value>Unsupported or reserved action kind: {0}</value>
+  </data>
+  <data name="Client_AgentDisabledText" xml:space="preserve">
+    <value>Agent is disabled in settings.</value>
+  </data>
+  <data name="Client_AgentDisabledWarning" xml:space="preserve">
+    <value>Enable Agent before sending requests.</value>
+  </data>
+  <data name="Client_EndpointReturned_Format" xml:space="preserve">
+    <value>Agent endpoint returned {0} {1}: {2}</value>
+  </data>
+  <data name="Client_MissingEndpointText" xml:space="preserve">
+    <value>Configure an Agent endpoint in Options -&gt; Debugger -&gt; Agent before sending requests.</value>
+  </data>
+  <data name="Client_MissingEndpointWarning" xml:space="preserve">
+    <value>Missing endpoint.</value>
+  </data>
+  <data name="Settings_AllowDebugActionExecution" xml:space="preserve">
+    <value>Allow debug action execution</value>
+  </data>
+  <data name="Settings_AllowFunctionEvaluation" xml:space="preserve">
+    <value>Allow function evaluation</value>
+  </data>
+  <data name="Settings_AllowNoSideEffectExpressionEvaluation" xml:space="preserve">
+    <value>Allow no-side-effect expression evaluation</value>
+  </data>
+  <data name="Settings_AllowSuggestedDebugActions" xml:space="preserve">
+    <value>Allow suggested debug actions</value>
+  </data>
+  <data name="Settings_ApiKey" xml:space="preserve">
+    <value>API key</value>
+  </data>
+  <data name="Settings_AttachContextByDefault" xml:space="preserve">
+    <value>Attach context by default</value>
+  </data>
+  <data name="Settings_EnableAgent" xml:space="preserve">
+    <value>Enable Agent</value>
+  </data>
+  <data name="Settings_Endpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="Settings_IncludeBreakpoints" xml:space="preserve">
+    <value>Include breakpoints</value>
+  </data>
+  <data name="Settings_IncludeCallStack" xml:space="preserve">
+    <value>Include call stack</value>
+  </data>
+  <data name="Settings_IncludeModules" xml:space="preserve">
+    <value>Include modules</value>
+  </data>
+  <data name="Settings_IncludeVariables" xml:space="preserve">
+    <value>Include variables</value>
+  </data>
+  <data name="Settings_MaxContextCharacters" xml:space="preserve">
+    <value>Max context characters</value>
+  </data>
+  <data name="Settings_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Settings_RequestTimeoutSeconds" xml:space="preserve">
+    <value>Timeout seconds</value>
+  </data>
+  <data name="Settings_RequireConfirmationForAllActions" xml:space="preserve">
+    <value>Require confirmation for all actions</value>
+  </data>
+  <data name="Warning_CouldNotReadBreakReason_Format" xml:space="preserve">
+    <value>Could not read break reason: {0}</value>
+  </data>
+  <data name="Warning_CouldNotReadBreakpoints_Format" xml:space="preserve">
+    <value>Could not read breakpoints: {0}</value>
+  </data>
+  <data name="Warning_CouldNotReadCallStack_Format" xml:space="preserve">
+    <value>Could not read call stack: {0}</value>
+  </data>
+  <data name="Warning_CouldNotReadModules_Format" xml:space="preserve">
+    <value>Could not read modules: {0}</value>
+  </data>
+  <data name="Warning_CouldNotReadVariables_Format" xml:space="preserve">
+    <value>Could not read variables: {0}</value>
+  </data>
+  <data name="Warning_VariableSummaryTruncated_Format" xml:space="preserve">
+    <value>Variable summary truncated to {0} entries.</value>
+  </data>
+</root>

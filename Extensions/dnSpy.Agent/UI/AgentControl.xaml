@@ -1,0 +1,253 @@
+<UserControl x:Class="dnSpy.Agent.AgentControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:img="clr-namespace:dnSpy.Contracts.Images;assembly=dnSpy.Contracts.DnSpy"
+             xmlns:mvvm="clr-namespace:dnSpy.Contracts.MVVM;assembly=dnSpy.Contracts.DnSpy"
+             xmlns:p="clr-namespace:dnSpy.Agent.Properties">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <Style TargetType="{x:Type img:DsImage}"
+               BasedOn="{StaticResource {x:Type img:DsImage}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type Control}, AncestorLevel=1}, Path=IsEnabled}" Value="False">
+                    <Setter Property="Opacity" Value="0.30" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid x:Name="rootGrid"
+          Background="{DynamicResource EnvironmentBackgroundBrush}"
+          img:DsImage.BackgroundBrush="{DynamicResource EnvironmentCommandBarIcon}"
+          Focusable="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Margin="8,8,8,4"
+                BorderBrush="{DynamicResource EnvironmentCommandBarToolBarSeparator}"
+                BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0"
+                      Background="{DynamicResource EnvironmentCommandBar}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding Header}"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Margin="8,5" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Status}"
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                               VerticalAlignment="Center"
+                               Margin="4,0,8,0" />
+                    <ToggleButton Grid.Column="2"
+                                  Margin="0,3,3,3"
+                                  Focusable="False"
+                                  Style="{StaticResource {x:Static ToolBar.ToggleButtonStyleKey}}"
+                                  ToolTip="{Binding CurrentSummary}"
+                                  IsChecked="{Binding IsDebugInfoVisible}">
+                        <img:DsImage ImageReference="{x:Static img:DsImages.StatusInformation}" />
+                    </ToggleButton>
+                </Grid>
+
+                <ListBox Grid.Row="1"
+                         ItemsSource="{Binding Messages}"
+                         BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="6"
+                                    Margin="0"
+                                    BorderBrush="{DynamicResource EnvironmentCommandBarToolBarSeparator}"
+                                    BorderThickness="0,0,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Kind}"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Text}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <ItemsControl Grid.Row="2"
+                              ItemsSource="{Binding PendingActions}"
+                              Margin="6">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="6"
+                                    Margin="0,0,0,4"
+                                    BorderBrush="{DynamicResource EnvironmentCommandBarToolBarSeparator}"
+                                    BorderThickness="1">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel Grid.Row="0"
+                                               LastChildFill="True">
+                                        <Button DockPanel.Dock="Right"
+                                                Content="{x:Static p:dnSpy_Agent_Resources.Button_Dismiss}"
+                                                Command="{Binding DataContext.DismissActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                MinWidth="72"
+                                                Margin="6,0,0,0" />
+                                        <Button DockPanel.Dock="Right"
+                                                Content="{x:Static p:dnSpy_Agent_Resources.Button_Confirm}"
+                                                Command="{Binding DataContext.ConfirmActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                MinWidth="72"
+                                                Margin="6,0,0,0" />
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center" />
+                                    </DockPanel>
+                                    <TextBlock Grid.Row="1"
+                                               Text="{Binding Reason}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,4,0,0" />
+                                    <TextBlock Grid.Row="2"
+                                               Text="{Binding Impact}"
+                                               TextWrapping="Wrap"
+                                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                                               Margin="0,2,0,0" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border Grid.Row="1"
+                        Panel.ZIndex="10"
+                        Margin="8"
+                        Padding="0"
+                        VerticalAlignment="Top"
+                        MaxHeight="280"
+                        BorderBrush="{DynamicResource EnvironmentCommandBarToolBarSeparator}"
+                        BorderThickness="1"
+                        Background="{DynamicResource EnvironmentCommandBar}"
+                        Visibility="{Binding IsDebugInfoVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0"
+                                   LastChildFill="True">
+                            <Button DockPanel.Dock="Right"
+                                    Margin="2"
+                                    Focusable="False"
+                                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                    Command="{Binding HideDebugInfoCommand}">
+                                <img:DsImage ImageReference="{x:Static img:DsImages.Cancel}" />
+                            </Button>
+                            <TextBlock Text="{Binding CurrentSummary}"
+                                       TextWrapping="Wrap"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="8,5" />
+                        </DockPanel>
+                        <TextBox Grid.Row="1"
+                                 Margin="6"
+                                 Text="{Binding SnapshotPreview, Mode=OneWay}"
+                                 IsReadOnly="True"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"
+                                 HorizontalScrollBarVisibility="Disabled" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Margin="8,4,8,8"
+                BorderBrush="{DynamicResource EnvironmentCommandBarToolBarSeparator}"
+                BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBox Grid.Row="0"
+                         MinHeight="76"
+                         MaxHeight="130"
+                         Margin="6"
+                         Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto" />
+
+                <Grid Grid.Row="1"
+                      Background="{DynamicResource EnvironmentCommandBar}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0"
+                                Orientation="Horizontal"
+                                Margin="3">
+                        <Button Margin="0"
+                                Focusable="False"
+                                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                ToolTip="{x:Static p:dnSpy_Agent_Resources.Button_Clear}"
+                                Command="{Binding ClearCommand}">
+                            <img:DsImage ImageReference="{x:Static img:DsImages.ClearWindowContent}" />
+                        </Button>
+                        <Button Margin="0"
+                                Focusable="False"
+                                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                                ToolTip="{x:Static p:dnSpy_Agent_Resources.Button_Refresh}"
+                                Command="{Binding RefreshContextCommand}">
+                            <img:DsImage ImageReference="{x:Static img:DsImages.Refresh}" />
+                        </Button>
+                    </StackPanel>
+
+                    <DockPanel Grid.Column="1"
+                               Margin="3"
+                               LastChildFill="True">
+                        <Button DockPanel.Dock="Right"
+                                Content="{x:Static p:dnSpy_Agent_Resources.Button_Evaluate}"
+                                Command="{Binding EvaluateExpressionCommand}"
+                                MinWidth="64"
+                                Margin="4,0,0,0" />
+                        <CheckBox DockPanel.Dock="Left"
+                                  Content="{x:Static p:dnSpy_Agent_Resources.Check_AttachCurrentContext}"
+                                  IsChecked="{Binding AttachContext}"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,6,0" />
+                        <TextBox Text="{Binding ExpressionText, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+
+                    <StackPanel Grid.Column="2"
+                                Orientation="Horizontal"
+                                Margin="3">
+                        <Button Content="{x:Static p:dnSpy_Agent_Resources.Button_Cancel}"
+                                Command="{Binding CancelCommand}"
+                                MinWidth="64"
+                                Margin="0,0,4,0" />
+                        <Button Content="{x:Static p:dnSpy_Agent_Resources.Button_Send}"
+                                Command="{Binding SendCommand}"
+                                MinWidth="72" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
+

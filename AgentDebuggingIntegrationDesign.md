@@ -12,6 +12,29 @@
 - 涉及继续、暂停、单步、断点、表达式求值等动作时必须受控、可取消、可审计。
 - 严格区分 WPF UI 线程和调试器 dispatcher 线程，避免死锁和跨线程访问异常。
 
+### 1.1 当前实施状态
+
+阶段 1 的扩展骨架已提交（commit `3d0f46ea7`，位于 `Extensions/dnSpy.Agent/`），当前已按功能整理为子目录，包含：
+
+- `Infrastructure/TheExtension.cs`：扩展入口
+- `UI/AgentToolWindowContent.cs`：工具窗口注册与内容宿主
+- `UI/AgentContent.cs` / `UI/AgentControl.xaml(.cs)` / `UI/AgentViewModel.cs`：Agent 工具窗口 UI
+- `Infrastructure/Commands.cs`：Debug -> Windows -> Agent 菜单入口
+- `dnSpy.Agent.csproj`：已加入 `dnSpy.sln`，net48/net10.0-windows 双目标构建通过
+
+当前工作树已在阶段 1 骨架基础上补齐第一版 Agent 调试辅助闭环，包含：
+
+- `dnSpy.Contracts.Debugger` 引用，Agent DLL 双目标构建通过并输出到主程序 bin。
+- 调试状态、当前进程/运行时/线程、调用栈、断点和模块摘要快照采集。
+- 变量摘要按设置开关采集，默认关闭，不在隐私开关关闭时读取变量值。
+- 手动表达式求值，默认使用 `NoSideEffects` 和 `NoFuncEval`，支持取消。
+- Agent 对话 UI、手动发送、附加上下文开关、请求取消、错误消息展示。
+- OpenAI-compatible HTTP JSON 客户端、prompt 构造、基础脱敏和上下文截断。
+- Agent 建议动作解析、确认卡片、状态变化失效、白名单动作执行结果写入消息流。
+- Options -> Debugging -> Agent 设置页与持久化设置，包含上下文、求值和动作权限开关。
+
+第一版仍刻意不实现自动变量展开和任意源码位置临时断点；这两项保留为后续增强。当前已新增轻量自动化验证项目 `Extensions/dnSpy.Agent.Tests`，覆盖资源本地化、脱敏和 Agent 动作响应解析。
+
 ## 2. 当前项目调试技术栈梳理
 
 ### 2.1 构建与运行时
@@ -39,7 +62,7 @@
 
 ### 2.2 扩展系统
 
-主程序启动时会构建 MEF 容器，并扫描主程序 bin 目录和 `Extensions` 子目录中的扩展 DLL。扩展 DLL 的命名模式是：
+主程序启动时会构建 MEF 容器，并扫描主程序 bin 目录和 `Extensions` 子目录（含其一级子目录）中的扩展 DLL。扩展 DLL 的命名模式是：
 
 ```text
 *.x.dll
@@ -237,6 +260,11 @@ Agent 可以使用调用栈服务获取：
 - 当前语句位置
 - 当前模块和方法 token
 
+注意：
+
+- `Frames` 返回 `DbgCallStackFramesInfo`，其中 `FramesTruncated` 表示帧列表被截断，快照应携带该标志。
+- 栈帧的方法签名格式化必须复用 `DbgLanguage.Formatter.FormatFrame()`，并用 `DbgEvaluationContextOptions.NoMethodBody` 创建轻量求值上下文（参考 `Extensions/dnSpy.Debugger/dnSpy.Debugger/ToolWindows/CallStack/StackFrameVM.cs`），不要自行解析 token。
+
 ### 2.8 断点服务
 
 代码断点服务：
@@ -306,6 +334,14 @@ DbgEvaluationOptions.NoFuncEval
 ```
 
 只有用户明确允许时，才可以开启可能调用被调试程序代码的 func-eval。
+
+关键机制（已对照实现验证）：
+
+1. 求值用的 `DbgEvaluationContext` 创建时不能带 `DbgEvaluationContextOptions.NoMethodBody`，`DbgExpressionEvaluatorImpl.Evaluate` 对此有断言（"Missing method debug info"）。这意味着创建 context 可能触发对当前方法的反编译（获取序列点），开销不小，同一次暂停内应缓存复用。缓存模式参考 `DbgCodeBreakpointConditionChecker`：用 `DbgObject.GetOrCreateData<T>()` 缓存 `DbgEvaluationContext` 和 `CreateExpressionEvaluatorState()` 的结果，语言或表达式变化时重建。
+2. `Evaluate()` 返回的 `DbgValue` 在 runtime 恢复运行时自动关闭（`CloseOnContinue`）。必须在暂停期间立刻把值格式化成字符串写入快照 DTO，不能持有 `DbgValue` 跨越继续运行。
+3. 变量快照优先使用 `DbgLanguage.LocalsProvider`（`DbgLocalsValueNodeProvider`，即 Locals 窗口的数据源），而不是把局部变量逐个拼成表达式求值。
+4. 仅做格式化（栈帧、线程位置等）时用 `NoMethodBody` 创建轻量 context，避免不必要的反编译。
+5. func-eval 超时通过 `CreateContext` 的 `funcEvalTimeout` 参数控制，默认 `DbgLanguage.DefaultFuncEvalTimeout` 为 1 秒。
 
 ### 2.10 单步执行
 
@@ -383,7 +419,7 @@ MVP 不自动执行任何调试动作。
 - 模块列表摘要
 - 线程状态摘要
 - 进程架构、运行时、AppDomain、动态模块信息
-- 结合反编译文档上下文解释当前代码
+- 结合反编译文档上下文解释当前代码（当前帧到反编译文本的映射路径尚未调研，预计涉及 `IDocumentTabService`/反编译器服务，实施前需补充调研）
 
 ### 3.4 明确不做的事
 
@@ -400,27 +436,45 @@ MVP 不自动执行任何调试动作。
 
 ## 4. 总体架构
 
-推荐新增扩展项目：
+扩展项目结构（按功能分类，标注现状）：
 
 ```text
 Extensions/dnSpy.Agent/
-  dnSpy.Agent.csproj
-  TheExtension.cs
-  AgentToolWindowContent.cs
-  AgentContent.cs
-  AgentControl.xaml
-  AgentControl.xaml.cs
-  AgentViewModel.cs
-  AgentDebugContextService.cs
-  AgentDebugActionsService.cs
-  AgentPromptBuilder.cs
-  AgentClient.cs
-  AgentSettings.cs
-  AgentSettingsPage.cs
+  dnSpy.Agent.csproj            已存在（SDK 项目递归包含子目录下 .cs/.xaml）
+  Infrastructure/               扩展注册、菜单命令和通用基础设施
+    TheExtension.cs             已存在
+    Commands.cs                 已存在（Debug -> Windows -> Agent 菜单入口，默认打开到右侧）
+    UIDispatcher.cs             已存在（UI 线程调度辅助，仿照 dnSpy.Debugger 内部同名类自行实现）
+    LazyToolWindowVMHelper.cs   计划（懒加载策略，仿照 dnSpy.Debugger 内部同名类自行实现）
+  UI/                           工具窗口内容、XAML 和 ViewModel
+    AgentToolWindowContent.cs   已存在
+    AgentContent.cs             已存在
+    AgentControl.xaml           已存在
+    AgentControl.xaml.cs        已存在
+    AgentViewModel.cs           已存在，已扩展
+  Debugging/                    调试上下文采集、动作执行和调试输出写入
+    AgentDebugContextService.cs 已存在
+    AgentDebugActionsService.cs 已存在（表达式求值和白名单调试动作执行）
+    AgentDbgTextWriter.cs       已存在
+  Llm/                          模型请求、prompt 构造和脱敏
+    AgentClient.cs              已存在
+    AgentPromptBuilder.cs       已存在
+    AgentRedactionService.cs    已存在（基础脱敏，见 12.2）
+  Settings/                     Agent 设置模型、Options 页面和设置 UI
+    AgentSettings.cs            已存在
+    AgentSettingsPage.cs        已存在
+    AgentSettingsControl.xaml   已存在
+    AgentSettingsControl.xaml.cs 已存在
+  Properties/
+    dnSpy.Agent.Resources.resx  已存在（neutral/en）
+    dnSpy.Agent.Resources.zh-CN.resx 已存在
   Models/
-    DebugContextSnapshot.cs
-    DebugActionPlan.cs
-    AgentMessage.cs
+    DebugContextSnapshot.cs     已存在
+    DebugActionPlan.cs          已存在（模型响应解析和确认执行已接入）
+    AgentMessage.cs             已存在
+Extensions/dnSpy.Agent.Tests/
+  dnSpy.Agent.Tests.csproj      已存在（无第三方测试框架的控制台验证项目）
+  Program.cs                    已存在
 ```
 
 ### 4.1 组件职责
@@ -430,16 +484,16 @@ Extensions/dnSpy.Agent/
 职责：
 
 - 声明扩展信息
-- 合并 Agent 样式资源
+- 合并 Agent 样式资源（当前实现返回空集合；仅当需要自定义样式模板时再添加 `Themes/wpf.styles.templates.xaml` 并同步此处）
 - 响应应用生命周期事件
 
-示例：
+当前实现：
 
 ```csharp
 [ExportExtension]
 sealed class TheExtension : IExtension {
     public IEnumerable<string> MergedResourceDictionaries {
-        get { yield return "Themes/wpf.styles.templates.xaml"; }
+        get { yield break; }
     }
 
     public ExtensionInfo ExtensionInfo => new ExtensionInfo {
@@ -616,6 +670,8 @@ Task<AgentActionResult> EvaluateExpressionAsync(string expression, SafeEvalOptio
 - `AssemblyName` 必须以 `.x` 结尾，生成 `dnSpy.Agent.x.dll`。
 - 输出目录与其他调试扩展一致。
 - 如果 MVP 不需要 .NET 特有信息，可以先不引用 `dnSpy.Contracts.Debugger.DotNet`。
+- 当前 csproj 已引用 `dnSpy.Contracts.Debugger`，暂未引用 `dnSpy.Contracts.Debugger.DotNet`。
+- JSON 依赖：当前实现显式添加 `Newtonsoft.Json` 的 PackageReference，版本号使用 `DnSpyCommon.props` 中的 `$(NewtonsoftJsonVersion)`，避免为 net48/net10 双目标引入额外 SDK 依赖差异。
 
 ### 5.2 解决方案接入
 
@@ -651,6 +707,15 @@ toolWindowService.Show(AgentToolWindowContent.THE_GUID);
 - 如果只希望调试时显示，则依赖 `DbgManager.IsDebugging`。
 
 推荐始终可见，因为用户可能想在未开始调试前询问启动/附加建议。
+
+### 5.4 本地化
+
+仓库有完整的本地化基础设施：每个扩展带 `Properties/<扩展名>.Resources.resx` 及多语言 satellite 资源（dnSpy.Debugger 有 15 种语言，简体中文翻译已完成），菜单项 Header 支持 `res:` 前缀引用资源键（如 `Header = "res:CallStackCommand"`）。
+
+约定：
+
+- MVP 阶段可暂用硬编码英文字符串（当前骨架即如此）。
+- 正式合入前建立 `Properties/dnSpy.Agent.Resources.resx`，至少提供 en 和 zh-CN，窗口标题、菜单 Header、设置页文本全部改走资源键。
 
 ## 6. UI 设计
 
@@ -833,6 +898,8 @@ sealed class DebugContextSnapshot {
 - Address
 - Bound breakpoint message
 
+参考实现：`Extensions/dnSpy.Debugger/dnSpy.Debugger/DbgUI/DebuggerImpl.cs` 中用 `dbgManager.CurrentRuntime.Break?.BreakInfos` 组装"当前停在哪里"的提示消息，快照提取逻辑可对照该实现。
+
 ### 7.7 StackFrame
 
 字段：
@@ -847,7 +914,9 @@ sealed class DebugContextSnapshot {
 - `FunctionOffset`
 - `Flags`
 
-后续可以增加格式化后的方法签名，但最好复用现有 formatter，而不是自行解析 token。
+快照还应在栈列表层面携带 `FramesTruncated`（来自 `DbgCallStackFramesInfo`），表示帧列表被截断。
+
+后续可以增加格式化后的方法签名：复用 `DbgLanguage.Formatter.FormatFrame()` 并以 `NoMethodBody` 创建轻量上下文（参考 `StackFrameVM`），而不是自行解析 token。
 
 ### 7.8 Breakpoint
 
@@ -914,11 +983,15 @@ uiDispatcher.UI(() => {
 });
 ```
 
+注意：`UIDispatcher` 不是公共契约，而是 dnSpy 各程序集内部各自复制一份的 internal 辅助类（`dnSpy/dnSpy/UI/UIDispatcher.cs`、`Extensions/dnSpy.Debugger/dnSpy.Debugger/UI/UIDispatcher.cs` 等）。Agent 扩展需按同样模式在自己项目内实现一份，或直接持有窗口创建时捕获的 WPF `Dispatcher`。
+
 规则 3：Agent 网络请求不能阻塞 UI 线程或调试线程。
 
 规则 4：不要在 UI 线程同步等待调试线程，也不要在调试线程同步等待 UI 线程。
 
 规则 5：传给 AgentClient 的是快照 DTO，不是 `DbgObject`。
+
+规则 6：一份快照（栈帧、BreakInfos、当前进程/线程）必须在 `DbgManager.Dispatcher` 上一次性读取完成（`Dispatcher.BeginInvoke`），因为进程随时可能恢复运行，分批跨线程读取会得到撕裂状态。
 
 ### 8.3 生命周期
 
@@ -929,7 +1002,7 @@ uiDispatcher.UI(() => {
 - `OnHidden`：暂停高频 UI 更新
 - `OnClose`：取消请求、取消未确认动作、解除事件订阅
 
-建议实现类似 `DebuggerLazyToolWindowVMHelper` 的懒加载策略：
+建议实现类似 `LazyToolWindowVMHelper` 的懒加载策略（该类在 dnSpy.Debugger 扩展和主程序 Bookmarks 中各有一份 internal 实现，不能直接引用，需在 Agent 项目内复制实现）：
 
 - 打开窗口才订阅调试事件
 - 隐藏后延迟释放重资源
@@ -959,6 +1032,8 @@ enum AgentDebugActionKind {
     EvaluateExpression,
 }
 ```
+
+注意：`Restart`、`DetachAll`、`TerminateAll` 不在第二阶段功能范围（见 3.2），列入枚举仅为预留。第二阶段不实现这三项，也不将其作为可用工具暴露给模型。
 
 ### 9.2 动作计划
 
@@ -1063,7 +1138,7 @@ UI 需要提示：
 求值应有：
 
 - `CancellationToken`
-- func-eval timeout
+- func-eval timeout：通过 `CreateContext` 的 `funcEvalTimeout` 参数设置，默认 `DbgLanguage.DefaultFuncEvalTimeout`（1 秒）
 - 最大变量数量
 - 最大字符串长度
 - 最大递归深度
@@ -1239,6 +1314,18 @@ Agent 窗口自身不应重复实现完整表格能力，只做摘要、解释�
 
 ## 16. 测试计划
 
+当前自动化验证入口：
+
+```powershell
+dotnet run --project Extensions\dnSpy.Agent.Tests\dnSpy.Agent.Tests.csproj -c Debug
+```
+
+覆盖范围：
+
+- neutral/en 和 zh-CN 资源访问
+- 路径、敏感字段和值截断脱敏
+- Agent JSON 响应解析、动作 kind 归一化和确认标志解析
+
 ### 16.1 构建测试
 
 - `dnSpy.Agent.x.dll` 能生成到主程序 bin
@@ -1273,6 +1360,7 @@ Agent 窗口自身不应重复实现完整表格能力，只做摘要、解释�
 - BreakAll
 - StopDebugging
 - StepInto/StepOver/StepOut
+- EnableBreakpoint/DisableBreakpoint
 - 添加隐藏临时一次性断点
 - 表达式求值成功
 - 表达式求值失败
@@ -1339,6 +1427,8 @@ Agent 窗口自身不应重复实现完整表格能力，只做摘要、解释�
 
 ### 阶段 4：表达式和变量
 
+当前状态：已实现。
+
 目标：
 
 - 支持用户手动输入表达式
@@ -1351,8 +1441,11 @@ Agent 窗口自身不应重复实现完整表格能力，只做摘要、解释�
 - 暂停时可安全求值
 - 运行中不能求值
 - func-eval 默认禁用
+- 变量摘要仅在 `IncludeVariables` 开启时采集，默认关闭
 
 ### 阶段 5：受控调试动作
+
+当前状态：已实现第一版白名单动作闭环。
 
 目标：
 
@@ -1365,10 +1458,13 @@ Agent 窗口自身不应重复实现完整表格能力，只做摘要、解释�
 
 - StepOver 可用
 - Continue 可用
-- AddTemporaryBreakpoint 可用
+- EnableBreakpoint/DisableBreakpoint 可用（按断点 id）
+- AddTemporaryBreakpoint 可用（当前实现为活动帧位置的隐藏一次性临时断点）
 - 状态变化后计划失效
 
 ### 阶段 6：设置页和隐私
+
+当前状态：已实现设置页、持久化、基础脱敏、权限开关和 neutral/zh-CN `.resx` 本地化资源。
 
 目标：
 
@@ -1460,13 +1556,18 @@ Agent 窗口自身不应重复实现完整表格能力，只做摘要、解释�
 - 手动发送上下文给模型
 - Agent 回复显示
 - 请求取消
-- 基础设置：endpoint、API key、model、是否附加上下文
+- 手动安全表达式求值
+- 按需变量摘要
+- Agent 建议动作确认卡片
+- 白名单动作执行：Continue、Break、StopDebugging、StepInto/Over/Out、Enable/Disable Breakpoint、活动帧临时断点
+- 基础设置：endpoint、API key、model、是否附加上下文、上下文内容、求值和动作权限
 
 不在第一版做：
 
 - 自动执行动作
 - 自动变量展开
-- func-eval
+- 默认启用 func-eval
+- 任意源码位置临时断点
 - 写内存
 - 大规模源码上传
 
